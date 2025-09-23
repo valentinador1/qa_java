@@ -21,7 +21,7 @@ public class Lion {
 
 
     public int getKittens() {
-        return feline.getChild();
+        return feline.getKittens();
     }
 
     public boolean doesHaveMane() {

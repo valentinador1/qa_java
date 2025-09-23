@@ -30,37 +30,16 @@ public class FelineTest {
     }
 
     @Test
-    public void getChildWithoutArgsReturnsOne() {
+    public void getKittensWithoutArgsReturnsOne() {
         Feline feline = new Feline();
-        assertEquals(1, feline.getChild());
+        assertEquals(1, feline.getKittens());
     }
 
     @Test
-    public void getChildWithArgsReturnsNumber() {
+    public void getKittensWithArgsReturnsNumber() {
         Feline feline = new Feline();
-        assertEquals(5, feline.getChild(5));
+        assertEquals(5, feline.getKittens(5));
     }
 
-
-     @Test
-        public void spyFelineGetKittensWithoutArgs() {
-        Feline feline = new Feline();
-        Feline felineSpy = Mockito.spy(feline);
-
-        int kittens = felineSpy.getKittens();
-
-        assertEquals(1, kittens);
-        verify(felineSpy, times(1)).getKittens();
-    }
-    @Test
-    public void spyFelineGetKittensWithArgs() {
-        Feline feline = new Feline();
-        Feline felineSpy = Mockito.spy(feline);
-
-        int kittens = felineSpy.getKittens(3);
-
-        assertEquals(3, kittens);
-        verify(felineSpy, times(1)).getKittens(3);
-    }
 }
 

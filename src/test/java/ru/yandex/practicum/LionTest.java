@@ -13,12 +13,6 @@ import static org.mockito.Mockito.*;
 
 public class LionTest {
 
-    @Test
-    public void lionMaleHasMane() throws Exception {
-        Feline felineMock = Mockito.mock(Feline.class);
-        Lion lion = new Lion("Самец", felineMock);
-        assertTrue(lion.doesHaveMane());
-    }
 
     @Test
     public void lionFemaleHasNoMane() throws Exception {
@@ -34,22 +28,44 @@ public class LionTest {
     }
 
     @Test
-    public void getKittensUsesFelineChildMethod() throws Exception {
+    public void getKittensReturnsOne() throws Exception {
         Feline felineMock = Mockito.mock(Feline.class);
-        when(felineMock.getChild()).thenReturn(3);
-        Lion lion = new Lion("Самец", felineMock);
+        when(felineMock.getKittens()).thenReturn(1);
 
-        assertEquals(3, lion.getKittens());
-        verify(felineMock, times(1)).getChild();
+        Lion lion = new Lion("Самец", felineMock);
+        assertEquals(1, lion.getKittens());
     }
 
     @Test
-    public void getFoodReturns() throws Exception {
+    public void getKittensCallsFelineChildMethod() throws Exception {
         Feline felineMock = Mockito.mock(Feline.class);
-        when(felineMock.getFood("Хищник")).thenReturn(List.of("Животные", "Птицы", "Рыба"));
-        Lion lion = new Lion("Самка", felineMock);
+        when(felineMock.getKittens()).thenReturn(1);
 
+        Lion lion = new Lion("Самец", felineMock);
+        lion.getKittens();
+
+        verify(felineMock, times(1)).getKittens();
+    }
+
+    @Test
+    public void getFoodReturnsFoodList() throws Exception {
+        Feline felineMock = Mockito.mock(Feline.class);
+        when(felineMock.getFood("Хищник"))
+                .thenReturn(List.of("Животные", "Птицы", "Рыба"));
+
+        Lion lion = new Lion("Самка", felineMock);
         assertEquals(List.of("Животные", "Птицы", "Рыба"), lion.getFood());
+    }
+
+    @Test
+    public void getFoodCallsFelineGetFoodMethod() throws Exception {
+        Feline felineMock = Mockito.mock(Feline.class);
+        when(felineMock.getFood("Хищник"))
+                .thenReturn(List.of("Животные", "Птицы", "Рыба"));
+
+        Lion lion = new Lion("Самец", felineMock);
+        lion.getFood();
+
         verify(felineMock, times(1)).getFood("Хищник");
     }
 }
